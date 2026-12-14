@@ -90,11 +90,11 @@ export function armConfig(arm: Arm, env: Record<string, string | undefined> = pr
   return { ...cfg, mcpUrl };
 }
 
-/** Sonnet 4.5 list price in USD per million tokens, the same rate Fabric uses for "Estimated cost". */
+/** Sonnet 4.6 list price in USD per million tokens, the same rate Fabric uses for "Estimated cost". */
 export const PRICE = { in: 3, out: 15 };
 export const ECONOMY_MODEL = 'anthropic/claude-haiku-4-5-20251001';
 /** Cost of a run on one model; null when we have no verified price for it. */
-export const estimateCost = (u: { inputTokens?: number; outputTokens?: number } | null | undefined, model = 'claude-sonnet-4-5') => {
+export const estimateCost = (u: { inputTokens?: number; outputTokens?: number } | null | undefined, model = 'claude-sonnet-4-6') => {
   const p = MODEL_PRICES.find(([prefix]) => model.replace(/^anthropic\//, '').startsWith(prefix))?.[1];
   return u && p ? ((u.inputTokens ?? 0) * p.in + (u.outputTokens ?? 0) * p.out) / 1e6 : null;
 };
@@ -104,6 +104,7 @@ export const estimateCost = (u: { inputTokens?: number; outputTokens?: number } 
  * an adaptive run that lands on any other model reports tokens per model and no total cost, never a guess.
  */
 const MODEL_PRICES: [string, { in: number; out: number }][] = [
+  ['claude-sonnet-4-6', { in: 3, out: 15 }],
   ['claude-sonnet-4-5', { in: 3, out: 15 }],
   ['claude-haiku-4-5', { in: 1, out: 5 }],
   ['claude-opus-4-5', { in: 5, out: 25 }],

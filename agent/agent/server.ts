@@ -46,7 +46,7 @@ Bun.serve({
       try {
         cfg = armConfig(arm);
         // Optional per-request model: "cheap" / "expensive" or a full model id. Not for D (the router decides).
-        const MODEL_ALIASES: Record<string, string> = { cheap: 'anthropic/claude-haiku-4-5-20251001', expensive: 'anthropic/claude-sonnet-4-5' };
+        const MODEL_ALIASES: Record<string, string> = { cheap: 'anthropic/claude-haiku-4-5-20251001', expensive: 'anthropic/claude-sonnet-4-6' };
         if (body.model && arm !== 'D') cfg = { ...cfg, model: MODEL_ALIASES[String(body.model)] ?? String(body.model) };
       } catch (e: any) {
         return json({ error: e.message }, 400);

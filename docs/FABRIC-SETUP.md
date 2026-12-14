@@ -91,7 +91,7 @@ answer **401**, and only `fg-api-key` gets a 200. Test:
 curl -s https://<HOST>/anthropic/v1/messages \
   -H "fg-api-key: $FABRIC_GATEWAY_KEY" \
   -H "anthropic-version: 2023-06-01" -H "content-type: application/json" \
-  -d '{"model":"claude-sonnet-4-5","max_tokens":20,"messages":[{"role":"user","content":"say hi"}]}'
+  -d '{"model":"claude-sonnet-4-6","max_tokens":20,"messages":[{"role":"user","content":"say hi"}]}'
 ```
 Expected: a normal Anthropic response and a trace under **Observability → Traces** with tokens and an estimated cost.
 A 401 usually means the wrong header name (try `fg-api-key`, `X-Gateway-Key`, `Authorization: Bearer`, one at a time) or a key

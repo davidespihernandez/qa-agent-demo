@@ -62,7 +62,7 @@ export type QaConfig = {
 
 export function loadConfig(env: Record<string, string | undefined> = process.env): QaConfig {
   return {
-    model: env.QA_MODEL || 'anthropic/claude-sonnet-4-5',
+    model: env.QA_MODEL || 'anthropic/claude-sonnet-4-6',
     llmBaseUrl: env.LLM_BASE_URL || undefined,
     llmApiKey: env.ANTHROPIC_API_KEY || undefined,
     gatewayKey: env.FABRIC_GATEWAY_KEY || undefined,
