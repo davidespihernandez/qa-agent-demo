@@ -51,15 +51,15 @@ req(3100, '3b. Allowlist - Opus is refused', 'POST', '/anthropic-select/v1/messa
 // 5. Cost side by side
 const costTest = (label: string) => [
   'const r = pm.response.json(); const u = r.usage || {};',
-  'const P = [["claude-haiku-4-5", 1, 5], ["claude-sonnet-4-5", 3, 15]]; // USD per million tokens (list price)',
+  'const P = [["claude-haiku-4-5", 1, 5], ["claude-sonnet-4-5", 3, 15], ["claude-sonnet-4-6", 3, 15]]; // USD per million tokens (list price)',
   'const p = P.find(x => String(r.model).startsWith(x[0]));',
   'const cost = p ? (u.input_tokens * p[1] + u.output_tokens * p[2]) / 1e6 : null;',
   `pm.collectionVariables.set("cost_${label}", JSON.stringify({ route: "${label}", model: r.model, inTok: u.input_tokens, outTok: u.output_tokens, cost }));`,
   'pm.test("HTTP 200", () => pm.response.to.have.status(200));',
 ];
 const PROMPT = 'Explain in about 150 words why an API gateway helps when many teams call the same LLM.';
-req(5000, '5a. Cost - same prompt, anthropic route (Sonnet 4.5)', 'POST', '/anthropic/v1/messages', 'The same prompt on three routes. This one is the baseline: Sonnet 4.5.', { body: MSG('claude-sonnet-4-5', PROMPT, { max_tokens: 300 }), test: costTest('anthropic') });
-req(5100, '5b. Cost - same prompt, economy route (Haiku 4.5)', 'POST', '/anthropic-economy/v1/messages', 'Same prompt and the same request body asking for Sonnet; the Transformer rewrites it to Haiku. No client change.', { body: MSG('claude-sonnet-4-5', PROMPT, { max_tokens: 300 }), test: costTest('anthropic-economy') });
+req(5000, '5a. Cost - same prompt, anthropic route (Sonnet 4.5)', 'POST', '/anthropic/v1/messages', 'The same prompt on three routes. This one is the baseline: Sonnet 4.6 (the request file name still says 4.5).', { body: MSG('claude-sonnet-4-6', PROMPT, { max_tokens: 300 }), test: costTest('anthropic') });
+req(5100, '5b. Cost - same prompt, economy route (Haiku 4.5)', 'POST', '/anthropic-economy/v1/messages', 'Same prompt and the same request body asking for Sonnet; the Transformer rewrites it to Haiku. No client change.', { body: MSG('claude-sonnet-4-6', PROMPT, { max_tokens: 300 }), test: costTest('anthropic-economy') });
 req(5200, '5c. Cost - compare', 'GET', '/anthropic/v1/models', 'Run 5a and 5b first, then open Visualize. Prices are list prices (Sonnet 4.5 $3/$15, Haiku 4.5 $1/$5 per million tokens), the same estimate Fabric shows in Traces.', {
   test: [
     'const rows = ["anthropic", "anthropic-economy"].map(k => { try { return JSON.parse(pm.collectionVariables.get("cost_" + k)); } catch (e) { return null; } }).filter(Boolean);',

@@ -10,7 +10,7 @@ body:
   type: json
   content: |-
     {
-      "model": "claude-sonnet-4-5",
+      "model": "claude-sonnet-4-6",
       "max_tokens": 300,
       "messages": [
         {
@@ -23,7 +23,7 @@ scripts:
   - type: afterResponse
     code: |-
       const r = pm.response.json(); const u = r.usage || {};
-      const P = [["claude-haiku-4-5", 1, 5], ["claude-sonnet-4-5", 3, 15]]; // USD per million tokens (list price)
+      const P = [["claude-haiku-4-5", 1, 5], ["claude-sonnet-4-5", 3, 15], ["claude-sonnet-4-6", 3, 15]]; // USD per million tokens (list price)
       const p = P.find(x => String(r.model).startsWith(x[0]));
       const cost = p ? (u.input_tokens * p[1] + u.output_tokens * p[2]) / 1e6 : null;
       pm.collectionVariables.set("cost_anthropic-economy", JSON.stringify({ route: "anthropic-economy", model: r.model, inTok: u.input_tokens, outTok: u.output_tokens, cost }));
