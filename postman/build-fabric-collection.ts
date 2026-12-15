@@ -58,7 +58,7 @@ const costTest = (label: string) => [
   'pm.test("HTTP 200", () => pm.response.to.have.status(200));',
 ];
 const PROMPT = 'Explain in about 150 words why an API gateway helps when many teams call the same LLM.';
-req(5000, '5a. Cost - same prompt, anthropic route (Sonnet 4.5)', 'POST', '/anthropic/v1/messages', 'The same prompt on three routes. This one is the baseline: Sonnet 4.6 (the request file name still says 4.5).', { body: MSG('claude-sonnet-4-6', PROMPT, { max_tokens: 300 }), test: costTest('anthropic') });
+req(5000, '5a. Cost - same prompt, anthropic route (Sonnet 4.6)', 'POST', '/anthropic/v1/messages', 'The same prompt on three routes. This one is the baseline: Sonnet 4.6.', { body: MSG('claude-sonnet-4-6', PROMPT, { max_tokens: 300 }), test: costTest('anthropic') });
 req(5100, '5b. Cost - same prompt, economy route (Haiku 4.5)', 'POST', '/anthropic-economy/v1/messages', 'Same prompt and the same request body asking for Sonnet; the Transformer rewrites it to Haiku. No client change.', { body: MSG('claude-sonnet-4-6', PROMPT, { max_tokens: 300 }), test: costTest('anthropic-economy') });
 req(5200, '5c. Cost - compare', 'GET', '/anthropic/v1/models', 'Run 5a and 5b first, then open Visualize. Prices are list prices (Sonnet 4.5 $3/$15, Haiku 4.5 $1/$5 per million tokens), the same estimate Fabric shows in Traces.', {
   test: [

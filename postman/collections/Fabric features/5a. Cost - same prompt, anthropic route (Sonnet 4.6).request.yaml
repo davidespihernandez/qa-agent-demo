@@ -1,5 +1,5 @@
 $kind: http-request
-description: "The same prompt on three routes. This one is the baseline: Sonnet 4.6 (the request file name still says 4.5)."
+description: "The same prompt on three routes. This one is the baseline: Sonnet 4.6."
 url: "{{fabricUrl}}/anthropic/v1/messages"
 method: POST
 headers:
@@ -29,5 +29,5 @@ scripts:
       pm.collectionVariables.set("cost_anthropic", JSON.stringify({ route: "anthropic", model: r.model, inTok: u.input_tokens, outTok: u.output_tokens, cost }));
       pm.test("HTTP 200", () => pm.response.to.have.status(200));
     language: text/javascript
-examples: .resources/5a. Cost - same prompt, anthropic route (Sonnet 4.5).resources/examples
+examples: .resources/5a. Cost - same prompt, anthropic route (Sonnet 4.6).resources/examples
 order: 5000
